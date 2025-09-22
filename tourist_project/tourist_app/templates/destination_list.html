@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">👋 Welcome to the Tourist Destinations Explorer!</h2>
+        <p class="text-muted">Discover beautiful places, plan your next adventure, and explore the wonders around you.</p>
+            <p class="text-muted">Happy exploring! 🌍✈️🏞️</p>
+    </div>
+
+
+    <form method="GET" action="{% url 'search_destination' %}" class="d-flex justify-content-center mb-4">
+        <input type="text" name="q" value="{{ query|default:'' }}" class="form-control w-50 me-2" placeholder="🔍 Search by place/state/district" required>
+        <button class="btn btn-outline-primary">🔍 Search</button>
+    </form>
+
+    {% if query %}
+        <p class="text-center">Showing results for: <strong>{{ query }}</strong></p>
+    {% endif %}
+
+    {% if destinations.object_list %}
+        {% if destinations.paginator.count == 1 %}
+
+        <div class="row justify-content-center">
+    {% for dest in destinations.object_list %}
+        <div class="col-12 mb-4 d-flex justify-content-center">
+            <div class="card shadow-sm h-100 w-100" style="max-width: 1000px; min-height: 450px;">
+                {% if dest.images and dest.images|length > 0 %}
+                    <img src="{{ dest.images.0.image|default:'' }}" class="card-img-top" style="height: 440px; object-fit: cover;">
+                {% else %}
+                    <img src="{% static 'no-image.jpg' %}" class="card-img-top" style="height: 240px; object-fit: cover;">
+                {% endif %}
+
+                <div class="card-body py-4">
+                    <h3 class="card-title text-primary">{{ dest.place_name }}</h3>
+                    <p class="card-text fs-5">{{ dest.state }} | {{ dest.district }}</p>
+                    <a href="{% url 'destination_detail' dest.id %}" class="btn btn-outline-primary btn-lg mt-3">View</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+
+        {% else %}
+            <div class="d-flex flex-wrap justify-content-center gap-4">
+                {% for dest in destinations.object_list %}
+                    <div class="card shadow-sm h-100" style="width: 320px;">
+                        {% if dest.images and dest.images|length > 0 %}
+                            <img src="{{ dest.images.0.image|default:'' }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'no-image.jpg' %}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">{{ dest.place_name }}</h5>
+                            <p class="card-text">{{ dest.state }} | {{ dest.district }}</p>
+                            <a href="{% url 'destination_detail' dest.id %}" class="btn btn-outline-primary btn-sm">View</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+
+        <!-- Pagination -->
+        <div class="mt-4 d-flex justify-content-center">
+            <nav>
+                <ul class="pagination">
+                    {% if destinations.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ destinations.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    <li class="page-item active"><span class="page-link">{{ destinations.number }}</span></li>
+                    {% if destinations.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ destinations.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center mt-5">
+            No destinations found.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

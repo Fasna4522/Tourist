@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="card shadow-sm text-center">
+  <div class="card-body">
+    <h2 class="text-danger mb-4">🗑️ Delete Destination</h2>
+
+    <p class="fs-5">
+      Are you sure you want to <strong>permanently delete</strong> the destination:
+    </p>
+
+    <h4 class="mb-3 text-primary">{{ destination.place_name }}</h4>
+
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+      <a href="{% url 'destination_detail' destination.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

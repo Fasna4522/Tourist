@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+  <div class="card shadow-sm border-0 rounded-4 p-4">
+    <h1 class="mb-4 text-primary">{{ destination.place_name }}</h1>
+
+    <ul class="list-group list-group-flush mb-4">
+      <li class="list-group-item"><strong>🌡️ Weather:</strong> {{ destination.weather }}</li>
+      <li class="list-group-item"><strong>📍 State:</strong> {{ destination.state }}</li>
+      <li class="list-group-item"><strong>🏞️ District:</strong> {{ destination.district }}</li>
+      <li class="list-group-item">
+        <strong>📝 Description:</strong> {{ destination.description }}
+      </li>
+    </ul>
+
+    {% if destination.google_map_link %}
+    <h5 class="mt-3"><span class="me-1">📌</span>Google Map</h5>
+    <a href="{{ destination.google_map_link }}" class="btn btn-outline-primary btn-sm mb-3" target="_blank">
+      🔗 Open Location on Google Maps
+    </a>
+    {% endif %}
+
+   <h5 class="mt-4"><span class="me-1">🖼️</span>Images</h5>
+<div class="d-flex flex-wrap justify-content-center gap-3">
+  {% for image in destination.images %}
+    <div class="border rounded shadow-sm overflow-hidden" style="width: 320px;">
+      <img src="{{ image.image }}" class="img-fluid" style="height: 220px; object-fit: cover; width: 100%;">
+    </div>
+  {% empty %}
+    <p>No images uploaded.</p>
+  {% endfor %}
+</div>
+
+
+    <hr class="mt-4">
+
+    <div class="d-flex justify-content-between flex-wrap">
+      <a href="{% url 'update_destination' destination.id %}" class="btn btn-warning me-2 mb-2">
+        ✏️ Edit
+      </a>
+      <a href="{% url 'delete_destination' destination.id %}" class="btn btn-danger me-2 mb-2">
+        🗑️ Delete
+      </a>
+      <a href="{% url 'destination_list' %}" class="btn btn-secondary mb-2">
+        ⬅️ Back to List
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
